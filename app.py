@@ -62,5 +62,5 @@ Referência: {referencia}
 Observação: {obs}
 Tempo de espera: 30 a 45 minutos"""
     st.text(resumo)
-    link = "https://wa.me/5521999999999?text=" + urllib.parse.quote(resumo)
+    link = "https://wa.me/5521977163390?text=" + urllib.parse.quote(resumo)
     st.markdown(f"[Enviar pedido no WhatsApp]({link})")
