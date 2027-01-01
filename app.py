@@ -1,66 +1,81 @@
 import streamlit as st
-import urllib.parse
+from urllib.parse import quote
 
-st.title("🍗 FRANGO LOUCO")
+st.set_page_config(page_title="Frango Louco", page_icon="🍗")
 
-nome = st.text_input("Nome do cliente")
-telefone = st.text_input("Telefone para contato")
+st.markdown("""
+<style>
+button { min-height: 55px; font-size: 18px !important; }
+</style>
+""", unsafe_allow_html=True)
+
+st.title("🍗 Frango Louco")
+st.write("Faça seu pedido rapidinho pelo WhatsApp")
+
+nome = st.text_input("Seu nome")
+telefone = st.text_input("Seu telefone")
 telefone2 = st.text_input("Segundo número (opcional)")
 
-frango = st.radio("Escolha o frango", [
-    "Frango com batata e farofa - R$ 35",
-    "Frango simples com farofa - R$ 32"
-])
-preco_frango = 35 if "batata" in frango else 32
+st.subheader("Escolha o frango")
+frangos = {
+    "🍗 Com batata - R$ 35": 35,
+    "🍗 Sem batata - R$ 30": 30,
+}
+frango = st.pills("Frango", list(frangos.keys()), default=list(frangos.keys())[0], label_visibility="collapsed")
+if not frango:
+    frango = list(frangos.keys())[0]
 
-refri = st.radio("Refrigerante", [
-    "Nenhum - R$ 0",
-    "Coca-Cola retornável - R$ 9",
-    "Fanta 2 litros - R$ 12",
-    "Coca-Cola 2 litros - R$ 15"
-])
-precos = {"Nenhum": 0, "Coca-Cola retornável": 9, "Fanta 2 litros": 12, "Coca-Cola 2 litros": 15}
-nome_refri = refri.split(" - ")[0]
-preco_refri = precos[nome_refri]
+if "qtd" not in st.session_state:
+    st.session_state.qtd = 1
 
-obs = st.text_input("Observação do pedido (opcional)")
+st.write("**Quantidade de frango**")
+c1, c2, c3 = st.columns(3)
+if c1.button("➖", use_container_width=True):
+    st.session_state.qtd = max(1, st.session_state.qtd - 1)
+c2.markdown(f"<h2 style='text-align:center'>{st.session_state.qtd}</h2>", unsafe_allow_html=True)
+if c3.button("➕", use_container_width=True):
+    st.session_state.qtd += 1
 
-entrega = st.radio("Entrega ou retirada?", ["Entrega", "Retirar no local"])
-taxa = 5 if entrega == "Entrega" else 0
+st.subheader("Refrigerante")
+refris = {
+    "Sem refrigerante": 0,
+    "Coca-Cola 2L - R$ 15": 15,
+    "Guaraná 2L - R$ 12": 12,
+    "Coca-Cola lata - R$ 6": 6,
+}
+refri = st.pills("Refrigerante", list(refris.keys()), default="Sem refrigerante", label_visibility="collapsed")
+if not refri:
+    refri = "Sem refrigerante"
+
+qtd_refri = 0
+if refris[refri] > 0:
+    qtd_refri = st.number_input("Quantidade de refrigerante", min_value=1, value=1, step=1)
+
+st.subheader("Entrega ou retirada?")
+tipo = st.pills("Tipo", ["🛵 Entrega - R$ 5", "🏃 Retirada - grátis"], default="🛵 Entrega - R$ 5", label_visibility="collapsed")
+if not tipo:
+    tipo = "🛵 Entrega - R$ 5"
+
 endereco = ""
-apartamento = ""
-referencia = ""
-if entrega == "Entrega":
-    endereco = st.text_input("Endereço de entrega")
-    tipo = st.radio("É casa ou apartamento?", ["Casa", "Apartamento"])
-    if tipo == "Apartamento":
-        apartamento = st.text_input("Bloco e apartamento")
-    referencia = st.text_input("Ponto de referência (opcional)")
+if "Entrega" in tipo:
+    endereco = st.text_input("Endereço completo com número e bairro")
 
-pagamento = st.radio("Forma de pagamento", ["Dinheiro", "Pix", "Cartão"])
-troco = 0
+st.subheader("Pagamento")
+pagamento = st.pills("Pagamento", ["Pix", "Dinheiro", "Cartão na entrega"], default="Pix", label_visibility="collapsed")
+if not pagamento:
+    pagamento = "Pix"
+
+troco = ""
 if pagamento == "Dinheiro":
-    if st.checkbox("Precisa de troco?"):
-        valor = st.number_input("Troco para quanto? R$", min_value=0, step=1)
-        troco = valor
+    troco = st.text_input("Troco para quanto?")
 
-total = preco_frango + preco_refri + taxa
-st.subheader(f"Total: R$ {total},00")
+obs = st.text_area("Observação (opcional)")
 
-if st.button("Montar pedido"):
-    resumo = f"""=== FRANGO LOUCO ===
-Cliente: {nome}
-Telefone: {telefone}
-{frango}
-{refri}
-Taxa de entrega: R$ {taxa},00
-Total: R$ {total},00
-Pagamento: {pagamento}
-Entrega: {entrega}
-Endereço: {endereco} {apartamento}
-Referência: {referencia}
-Observação: {obs}
-Tempo de espera: 30 a 45 minutos"""
-    st.text(resumo)
-    link = "https://wa.me/5521977163390?text=" + urllib.parse.quote(resumo)
-    st.markdown(f"[Enviar pedido no WhatsApp]({link})")
+taxa = 5 if "Entrega" in tipo else 0
+total = frangos[frango] * st.session_state.qtd + refris[refri] * qtd_refri + taxa
+
+st.divider()
+st.markdown(f"## Total: R$ {total:.2f}".replace(".", ","))
+
+if st.button("✅ Montar pedido", use_container_width=True, type="primary"):
+    if not nome or not telefone
