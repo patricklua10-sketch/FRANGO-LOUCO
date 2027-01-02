@@ -8,7 +8,7 @@ body{margin:0;background:#fff7ed;color:#222}
 .box{max-width:520px;margin:auto;padding:16px 16px 110px}
 h1{text-align:center;color:#c2410c;margin:8px 0}
 h3{margin:22px 0 10px}
-input,select{width:100%;padding:14px;margin:6px 0;border:1px solid #ddd;border-radius:12px;font-size:16px}
+input{width:100%;padding:14px;margin:6px 0;border:1px solid #ddd;border-radius:12px;font-size:16px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .card{background:#fff;border:3px solid transparent;border-radius:16px;padding:8px;text-align:center;cursor:pointer;box-shadow:0 2px 8px #0001}
@@ -25,23 +25,23 @@ input,select{width:100%;padding:14px;margin:6px 0;border:1px solid #ddd;border-r
 #total{font-size:20px;font-weight:bold;color:#c2410c;white-space:nowrap}
 #enviar{flex:1;background:#22c55e;color:#fff;border:0;padding:16px;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer}
 </style></head><body>
-<img class="banner" src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/main/IMG-20270101-WA6841.jpg">
+<img class="banner" src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/principal/IMG-20270101-WA6841.jpg">
 <div class="box">
 <h1>🍗 Frango Louco</h1>
 <input id="nome" placeholder="Seu nome">
 <input id="tel" placeholder="Seu telefone">
 <h3>Escolha o frango</h3>
 <div class="grid2">
-<div class="card sel" onclick="frango(this,'Sem batata',30)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/main/IMG-20270101-WA4219.jpg"><b>Sem batata</b><span>R$ 30</span></div>
-<div class="card" onclick="frango(this,'Com batata',40)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/main/IMG-20270101-WA7375.jpg"><b>Com batata</b><span>R$ 40</span></div>
+<div class="card sel" onclick="frango(this,'Sem batata',30)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/principal/IMG-20270101-WA4219.jpg"><b>Sem batata</b><span>R$ 30</span></div>
+<div class="card" onclick="frango(this,'Com batata',35)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/principal/IMG-20270101-WA7375.jpg"><b>Com batata</b><span>R$ 35</span></div>
 </div>
 <h3>Quantidade</h3>
 <input id="qtd" type="number" value="1" min="1" onchange="calc()">
 <h3>Refrigerante</h3>
 <div class="grid3">
-<div class="card" onclick="refri(this,'Coca 2L',15)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/main/IMG-20270101-WA0750.jpg"><b>Coca 2L</b><span>R$ 15</span></div>
-<div class="card" onclick="refri(this,'Guaraná 2L',12)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/main/IMG-20270101-WA3959.jpg"><b>Guaraná 2L</b><span>R$ 12</span></div>
-<div class="card" onclick="refri(this,'Fanta 2L',12)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/main/IMG-20270101-WA7831.jpg"><b>Fanta 2L</b><span>R$ 12</span></div>
+<div class="card" onclick="refri(this,'Coca 2L',15)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/principal/IMG-20270101-WA0750.jpg"><b>Coca 2L</b><span>R$ 15</span></div>
+<div class="card" onclick="refri(this,'Guaraná 2L',12)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/principal/IMG-20270101-WA3959.jpg"><b>Guaraná 2L</b><span>R$ 12</span></div>
+<div class="card" onclick="refri(this,'Fanta 2L',12)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/principal/IMG-20270101-WA7831.jpg"><b>Fanta 2L</b><span>R$ 12</span></div>
 </div>
 <div class="btns" style="margin-top:10px"><button id="semrefri" class="sel" onclick="refri(this,'Nenhum',0)">Sem refrigerante</button></div>
 <h3>Entrega ou retirada?</h3>
@@ -56,7 +56,7 @@ input,select{width:100%;padding:14px;margin:6px 0;border:1px solid #ddd;border-r
 <button class="pag" onclick="pagar(this,'Dinheiro')">Dinheiro</button>
 <button class="pag" onclick="pagar(this,'Cartão')">Cartão</button>
 </div>
-<input id="troco" placeholder="Troco para quanto? (se for dinheiro)">
+<input id="troco" type="number" placeholder="Troco para quanto?">
 <input id="obs" placeholder="Observação">
 </div>
 <div class="rodape"><div><span id="total">R$ 30,00</span>
@@ -71,7 +71,9 @@ function pagar(e,p){document.querySelectorAll('.pag').forEach(c=>c.classList.rem
 troco.style.display='none';
 function enviar(){
 if(!nome.value||!tel.value)return alert('Preenche nome e telefone');
-let t=`Pedido Frango Louco\nNome: ${nome.value}\nTel: ${tel.value}\nFrango: ${F} x${qtd.value}\nRefri: ${R}\n${T} ${end.value}\nPag: ${P}\nTroco: ${troco.value}\nObs: ${obs.value}\nTotal: R$ ${calc().toFixed(2)}`;
+let tot=calc(),tr='';
+if(P=='Dinheiro'&&troco.value)tr=`Troco para: R$ ${troco.value} (devolver R$ ${(troco.value-tot).toFixed(2)})`;
+let t=`Pedido Frango Louco\nNome: ${nome.value}\nTel: ${tel.value}\nFrango: ${F} x${qtd.value}\nRefri: ${R}\n${T} ${end.value}\nPag: ${P}\n${tr}\nObs: ${obs.value}\nTotal: R$ ${tot.toFixed(2)}`;
 location.href='https://wa.me/5521977163390?text='+encodeURIComponent(t)}
 calc();
 </script></body></html>
