@@ -25,23 +25,23 @@ input{width:100%;padding:14px;margin:6px 0;border:1px solid #ddd;border-radius:1
 #total{font-size:20px;font-weight:bold;color:#c2410c;white-space:nowrap}
 #enviar{flex:1;background:#22c55e;color:#fff;border:0;padding:16px;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer}
 </style></head><body>
-<img class="banner" src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/principal/IMG-20270101-WA6841.jpg">
+<img class="banner" src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/main/IMG-20270101-WA6841.jpg">
 <div class="box">
 <h1>🍗 Frango Louco</h1>
 <input id="nome" placeholder="Seu nome">
 <input id="tel" placeholder="Seu telefone">
 <h3>Escolha o frango</h3>
 <div class="grid2">
-<div class="card sel" onclick="frango(this,'Sem batata',30)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/principal/IMG-20270101-WA4219.jpg"><b>Sem batata</b><span>R$ 30</span></div>
-<div class="card" onclick="frango(this,'Com batata',35)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/principal/IMG-20270101-WA7375.jpg"><b>Com batata</b><span>R$ 35</span></div>
+<div class="card sel" onclick="frango(this,'Sem batata',30)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/main/IMG-20270101-WA4219.jpg"><b>Sem batata</b><span>R$ 30</span></div>
+<div class="card" onclick="frango(this,'Com batata',35)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/main/IMG-20270101-WA7375.jpg"><b>Com batata</b><span>R$ 35</span></div>
 </div>
 <h3>Quantidade</h3>
 <input id="qtd" type="number" value="1" min="1" onchange="calc()">
 <h3>Refrigerante</h3>
 <div class="grid3">
-<div class="card" onclick="refri(this,'Coca 2L',15)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/principal/IMG-20270101-WA0750.jpg"><b>Coca 2L</b><span>R$ 15</span></div>
-<div class="card" onclick="refri(this,'Guaraná 2L',12)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/principal/IMG-20270101-WA3959.jpg"><b>Guaraná 2L</b><span>R$ 12</span></div>
-<div class="card" onclick="refri(this,'Fanta 2L',12)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/principal/IMG-20270101-WA7831.jpg"><b>Fanta 2L</b><span>R$ 12</span></div>
+<div class="card" onclick="refri(this,'Coca 2L',15)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/main/IMG-20270101-WA0750.jpg"><b>Coca 2L</b><span>R$ 15</span></div>
+<div class="card" onclick="refri(this,'Guaraná 2L',12)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/main/IMG-20270101-WA3959.jpg"><b>Guaraná 2L</b><span>R$ 12</span></div>
+<div class="card" onclick="refri(this,'Fanta 2L',12)"><img src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/main/IMG-20270101-WA7831.jpg"><b>Fanta 2L</b><span>R$ 12</span></div>
 </div>
 <div class="btns" style="margin-top:10px"><button id="semrefri" class="sel" onclick="refri(this,'Nenhum',0)">Sem refrigerante</button></div>
 <h3>Entrega ou retirada?</h3>
