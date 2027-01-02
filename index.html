@@ -66,6 +66,7 @@ input{width:100%;padding:14px;margin:6px 0;border:1px solid #ddd;border-radius:1
 <div class="rodape"><div><span id="total">R$ 30,00</span>
 <button id="enviar" onclick="enviar()">📲 Pedir no WhatsApp</button></div></div>
 <script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 let F='Sem batata',PF=30,R='Nenhum',PR=0,T='Entrega',P='Pix',deferred;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;instalar.style.display='block'});
 instalar.onclick=()=>deferred&&deferred.prompt();
