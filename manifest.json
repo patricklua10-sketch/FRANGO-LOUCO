@@ -1,15 +1,17 @@
 {
   "name": "Frango Louco",
   "short_name": "Frango Louco",
-  "start_url": ".",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#fff7ed",
   "theme_color": "#ea580c",
   "icons": [
     {
-      "src": "IMG-20270101-WA6841.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg"
+      "src": "IMG-20270101-WA4219.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
 }
