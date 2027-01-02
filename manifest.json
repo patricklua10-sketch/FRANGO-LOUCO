@@ -9,7 +9,7 @@
   "icons": [
     {
       "src": "IMG-20270101-WA4219.jpg",
-      "sizes": "any",
+      "sizes": "512x512",
       "type": "image/jpeg",
       "purpose": "any"
     }
