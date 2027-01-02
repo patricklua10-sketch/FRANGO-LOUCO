@@ -1,6 +1,8 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Frango Louco</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ea580c">
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#fff7ed;color:#222}
@@ -19,6 +21,7 @@ input{width:100%;padding:14px;margin:6px 0;border:1px solid #ddd;border-radius:1
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .btns button{flex:1;padding:13px;border:2px solid #ddd;background:#fff;border-radius:12px;font-size:15px;cursor:pointer}
 .btns button.sel{border-color:#ea580c;background:#ffedd5;font-weight:bold}
+#instalar{display:none;width:100%;background:#ea580c;color:#fff;border:0;padding:15px;border-radius:14px;font-size:16px;font-weight:bold;margin:10px 0;cursor:pointer}
 .rodape{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px;box-shadow:0 -2px 10px #0002}
 .rodape div{max-width:520px;margin:auto;display:flex;gap:12px;align-items:center}
 #total{font-size:20px;font-weight:bold;color:#c2410c;white-space:nowrap}
@@ -27,6 +30,7 @@ input{width:100%;padding:14px;margin:6px 0;border:1px solid #ddd;border-radius:1
 <img class="banner" src="https://raw.githubusercontent.com/patricklua10-sketch/FRANGO-LOUCO/main/IMG-20270101-WA6841.jpg">
 <div class="box">
 <h1>🍗 Frango Louco</h1>
+<button id="instalar">📲 Instalar o app</button>
 <input id="nome" placeholder="Seu nome">
 <input id="tel" placeholder="Seu telefone">
 <h3>Escolha o frango</h3>
@@ -62,7 +66,9 @@ input{width:100%;padding:14px;margin:6px 0;border:1px solid #ddd;border-radius:1
 <div class="rodape"><div><span id="total">R$ 30,00</span>
 <button id="enviar" onclick="enviar()">📲 Pedir no WhatsApp</button></div></div>
 <script>
-let F='Sem batata',PF=30,R='Nenhum',PR=0,T='Entrega',P='Pix';
+let F='Sem batata',PF=30,R='Nenhum',PR=0,T='Entrega',P='Pix',deferred;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;instalar.style.display='block'});
+instalar.onclick=()=>deferred&&deferred.prompt();
 function calc(){let t=PF*(+qtd.value||1)+PR;total.textContent='R$ '+t.toFixed(2).replace('.',',');return t}
 function frango(e,n,p){document.querySelectorAll('#frangos .card').forEach(c=>c.classList.remove('sel'));e.classList.add('sel');F=n;PF=p;calc()}
 function refri(e,n,p){document.querySelectorAll('#refris .card,#semrefri').forEach(c=>c.classList.remove('sel'));e.classList.add('sel');R=n;PR=p;calc()}
