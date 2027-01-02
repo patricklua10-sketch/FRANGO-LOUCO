@@ -78,4 +78,4 @@ st.divider()
 st.markdown(f"## Total: R$ {total:.2f}".replace(".", ","))
 
 if st.button("✅ Montar pedido", use_container_width=True, type="primary"):
-    if not nome or not telefone
+    if not nome or not telefone:
